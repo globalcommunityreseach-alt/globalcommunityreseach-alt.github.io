@@ -181,6 +181,10 @@ nav.main a.locked::after{content:"";display:inline-block;width:10px;height:10px;
 <style>
 .form{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
 .form .full{grid-column:1/-1}
+.name3{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.name3{grid-template-columns:1fr}}
+.phone{display:flex;gap:8px;direction:ltr}.phone input{flex:1}.phone select,.phone input.pre{width:auto;flex:none;min-width:96px;font-weight:700}
+.phone .pre{display:inline-flex;align-items:center;justify-content:center;min-width:84px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-weight:700}
 @media(max-width:600px){.form{grid-template-columns:1fr}}
 .hint{font-size:13px;color:var(--mute);margin-top:4px}
 #jdone pre{background:var(--soft);padding:12px;border-radius:10px;white-space:pre-wrap;font-size:14px}
@@ -190,10 +194,15 @@ nav.main a.locked::after{content:"";display:inline-block;width:10px;height:10px;
   <p class="mute" data-i="joinP">اختار إذا بدك تنضم كطالب أو كمشرف بحثي، وعبّئ بياناتك. فريق التنسيق بيراجع الطلب، وبعد القبول بيوصلك رمزك الشخصي للدخول.</p>
   <form id="jform" class="form">
     <div class="full"><label data-i="fType">بدك تنضم كـ</label><div class="seg" id="jtype" style="display:flex;margin:0"><button type="button" data-t="student" class="on" style="flex:1;justify-content:center" data-i="tStudent">طالب</button><button type="button" data-t="supervisor" style="flex:1;justify-content:center" data-i="tSupervisor">مشرف بحثي</button></div><div class="hint" id="typehint"></div></div>
-    <div><label for="j_name" data-i="fName">الاسم الكامل</label><input id="j_name" required></div>
+    <div class="full"><label data-i="fName">الاسم الثلاثي</label>
+      <div class="name3"><input id="j_n1" required autocomplete="given-name" data-ph="n1"><input id="j_n2" required autocomplete="additional-name" data-ph="n2"><input id="j_n3" required autocomplete="family-name" data-ph="n3"></div>
+      <div class="hint" data-i="nameHint">الاسم الثلاثي إجباري: الاسم الأول، اسم الأب، اسم العائلة.</div></div>
     <div><label for="j_email" data-i="fEmail">البريد الإلكتروني</label><input id="j_email" type="email" required></div>
-    <div><label for="j_wa" data-i="fWa">رقم الواتساب</label><input id="j_wa" type="tel" inputmode="tel"></div>
-    <div><label for="j_country" data-i="fCountry">الدولة</label><input id="j_country" required></div>
+    <div><label for="j_country" data-i="fCountry">الدولة</label><select id="j_country" required></select>
+      <div id="cobox" hidden style="margin-top:8px"><input id="j_country_o" data-ph="countryO"></div></div>
+    <div class="full"><label for="j_wa" data-i="fWa">رقم الواتساب</label>
+      <div class="phone"><span id="j_pre_box"></span><input id="j_wa" type="tel" inputmode="numeric" autocomplete="tel-national" required></div>
+      <div class="hint" id="wahint"></div></div>
     <div class="st-only"><label for="j_status" data-i="fStatus">وضعك الدراسي الحالي</label><select id="j_status"></select></div>
     <div id="yearbox"><label for="j_year" data-i="fYear">السنة الدراسية</label><select id="j_year"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
     <div class="full"><label for="j_qual" data-i="fQual">آخر مؤهل علمي أو الجامعة</label><input id="j_qual" data-ph="qualPh"><div class="hint" data-i="qualHint">إذا كنت طالب اكتب جامعتك. إذا خلصت أو مش مسجّل بجامعة، اكتب آخر شهادة أو مؤهل عندك.</div></div>
@@ -395,6 +404,15 @@ const RSTAGES = {
   analysis:{ar:"تحليل",en:"Analysis",c:"#b8860b"}, writing:{ar:"كتابة",en:"Writing",c:"#c0562a"}, submitted:{ar:"مُقدّم للنشر",en:"Submitted",c:"#e36414"}, published:{ar:"منشور",en:"Published",c:"#1b6e45"}
 };
 
+/* الدول — [الاسم بالإنجليزي (بينحفظ بالشيت), الاسم بالعربي, مقدمة الواتساب (أكثر من وحدة بينهم |), المجموعة] */
+const COUNTRIES=[
+ ["Palestine","فلسطين","970|972","arab"],["Jordan","الأردن","962","arab"],["Egypt","مصر","20","arab"],["Saudi Arabia","السعودية","966","arab"],["United Arab Emirates","الإمارات","971","arab"],["Qatar","قطر","974","arab"],["Kuwait","الكويت","965","arab"],["Bahrain","البحرين","973","arab"],["Oman","عُمان","968","arab"],["Yemen","اليمن","967","arab"],["Iraq","العراق","964","arab"],["Syria","سوريا","963","arab"],["Lebanon","لبنان","961","arab"],["Libya","ليبيا","218","arab"],["Tunisia","تونس","216","arab"],["Algeria","الجزائر","213","arab"],["Morocco","المغرب","212","arab"],["Mauritania","موريتانيا","222","arab"],["Sudan","السودان","249","arab"],["Somalia","الصومال","252","arab"],["Djibouti","جيبوتي","253","arab"],["Comoros","جزر القمر","269","arab"],
+ ["United Kingdom","المملكة المتحدة","44","eu"],["Ireland","أيرلندا","353","eu"],["France","فرنسا","33","eu"],["Germany","ألمانيا","49","eu"],["Italy","إيطاليا","39","eu"],["Spain","إسبانيا","34","eu"],["Portugal","البرتغال","351","eu"],["Netherlands","هولندا","31","eu"],["Belgium","بلجيكا","32","eu"],["Luxembourg","لوكسمبورغ","352","eu"],["Switzerland","سويسرا","41","eu"],["Austria","النمسا","43","eu"],["Denmark","الدنمارك","45","eu"],["Norway","النرويج","47","eu"],["Sweden","السويد","46","eu"],["Finland","فنلندا","358","eu"],["Iceland","آيسلندا","354","eu"],["Poland","بولندا","48","eu"],["Czech Republic","التشيك","420","eu"],["Slovakia","سلوفاكيا","421","eu"],["Hungary","المجر","36","eu"],["Romania","رومانيا","40","eu"],["Bulgaria","بلغاريا","359","eu"],["Greece","اليونان","30","eu"],["Cyprus","قبرص","357","eu"],["Malta","مالطا","356","eu"],["Slovenia","سلوفينيا","386","eu"],["Croatia","كرواتيا","385","eu"],["Bosnia and Herzegovina","البوسنة والهرسك","387","eu"],["Serbia","صربيا","381","eu"],["Montenegro","الجبل الأسود","382","eu"],["North Macedonia","مقدونيا الشمالية","389","eu"],["Albania","ألبانيا","355","eu"],["Kosovo","كوسوفو","383","eu"],["Estonia","إستونيا","372","eu"],["Latvia","لاتفيا","371","eu"],["Lithuania","ليتوانيا","370","eu"],["Ukraine","أوكرانيا","380","eu"],["Moldova","مولدوفا","373","eu"],["Belarus","بيلاروسيا","375","eu"],["Russia","روسيا","7","eu"],["Turkey","تركيا","90","eu"],["Andorra","أندورا","376","eu"],["Monaco","موناكو","377","eu"],["San Marino","سان مارينو","378","eu"],["Liechtenstein","ليختنشتاين","423","eu"],
+ ["Iran","إيران","98","asia"],["Pakistan","باكستان","92","asia"],["Afghanistan","أفغانستان","93","asia"],["India","الهند","91","asia"],["Bangladesh","بنغلاديش","880","asia"],["Sri Lanka","سريلانكا","94","asia"],["Nepal","نيبال","977","asia"],["Maldives","المالديف","960","asia"],["Malaysia","ماليزيا","60","asia"],["Indonesia","إندونيسيا","62","asia"],["Singapore","سنغافورة","65","asia"],["Brunei","بروناي","673","asia"],["Philippines","الفلبين","63","asia"],["Thailand","تايلاند","66","asia"],["Vietnam","فيتنام","84","asia"],["China","الصين","86","asia"],["Japan","اليابان","81","asia"],["South Korea","كوريا الجنوبية","82","asia"],["Kazakhstan","كازاخستان","7","asia"],["Uzbekistan","أوزبكستان","998","asia"],["Kyrgyzstan","قيرغيزستان","996","asia"],["Tajikistan","طاجيكستان","992","asia"],["Turkmenistan","تركمانستان","993","asia"],["Azerbaijan","أذربيجان","994","asia"],["Georgia","جورجيا","995","asia"],["Armenia","أرمينيا","374","asia"],
+ ["Nigeria","نيجيريا","234","af"],["Ghana","غانا","233","af"],["Kenya","كينيا","254","af"],["Ethiopia","إثيوبيا","251","af"],["Eritrea","إريتريا","291","af"],["South Sudan","جنوب السودان","211","af"],["Tanzania","تنزانيا","255","af"],["Uganda","أوغندا","256","af"],["Rwanda","رواندا","250","af"],["South Africa","جنوب أفريقيا","27","af"],["Senegal","السنغال","221","af"],["Mali","مالي","223","af"],["Niger","النيجر","227","af"],["Chad","تشاد","235","af"],["Cameroon","الكاميرون","237","af"],["Ivory Coast","ساحل العاج","225","af"],["Gambia","غامبيا","220","af"],["Guinea","غينيا","224","af"],["Sierra Leone","سيراليون","232","af"],["Burkina Faso","بوركينا فاسو","226","af"],["Benin","بنين","229","af"],["Togo","توغو","228","af"],["DR Congo","الكونغو الديمقراطية","243","af"],["Angola","أنغولا","244","af"],["Zambia","زامبيا","260","af"],["Zimbabwe","زيمبابوي","263","af"],["Malawi","مالاوي","265","af"],["Mozambique","موزمبيق","258","af"],["Madagascar","مدغشقر","261","af"],["Botswana","بوتسوانا","267","af"],["Namibia","ناميبيا","264","af"],
+ ["United States","الولايات المتحدة","1","am"],["Canada","كندا","1","am"],["Mexico","المكسيك","52","am"],["Cuba","كوبا","53","am"],["Brazil","البرازيل","55","am"],["Argentina","الأرجنتين","54","am"],["Chile","تشيلي","56","am"],["Colombia","كولومبيا","57","am"],["Peru","بيرو","51","am"],["Venezuela","فنزويلا","58","am"],["Ecuador","الإكوادور","593","am"],["Bolivia","بوليفيا","591","am"],["Paraguay","باراغواي","595","am"],["Uruguay","الأوروغواي","598","am"],["Australia","أستراليا","61","am"],["New Zealand","نيوزيلندا","64","am"]
+];
+const CGROUPS=[["arab","gArab"],["eu","gEurope"],["asia","gAsia"],["af","gAfrica"],["am","gAmer"]];
 let SUPERVISORS=[],STUDENTS=[],COURSES=[],RESEARCH=[],QUIZZES=[],ACCOUNTS=[];
 let ADMIN=null, STATS=null;
 
@@ -408,7 +426,7 @@ const I = {
   spT:"لكل التخصصات الطبية والمشتركة مع الطب",spP:"البحث الطبي بيجمع الطب مع الهندسة والبرمجة والتغذية وعلم النفس وغيرها. أهلاً فيك مهما كان تخصصك.",quick:"اختصارات",
   stuP:"دليل الطلاب المشاركين. ابحث بالاسم أو الاهتمام، أو صفِّ حسب الدولة والتخصص والمجموعة والمستوى.",search:"ابحث بالاسم أو الاهتمام...",searchR:"ابحث بعنوان البحث أو المجموعة...",sample:"بيانات تجريبية للعرض فقط",
   joinT:"انضم إلى المجتمع",joinP:"اختار إذا بدك تنضم كطالب أو كمشرف بحثي، وعبّئ بياناتك. فريق التنسيق بيراجع الطلب، وبعد القبول بيوصلك رمزك الشخصي للدخول.",
-  fName:"الاسم الكامل",fEmail:"البريد الإلكتروني",fWa:"رقم الواتساب",fCountry:"الدولة",fStatus:"وضعك الدراسي الحالي",fYear:"السنة الدراسية",fQual:"آخر مؤهل علمي أو الجامعة",qualPh:"مثلاً: جامعة الأزهر – غزة، أو دبلوم تمريض، أو بكالوريوس صيدلة",qualHint:"إذا كنت طالب اكتب جامعتك. إذا خلصت أو مش مسجّل بجامعة، اكتب آخر شهادة أو مؤهل عندك.",
+  fName:"الاسم الثلاثي",n1:"الاسم الأول",n2:"اسم الأب",n3:"اسم العائلة",nameHint:"الاسم الثلاثي إجباري: الاسم الأول، اسم الأب، اسم العائلة.",pickC:"اختر دولتك",countryO:"اكتب اسم دولتك",preO:"+رمز",waPick:"اختر دولتك أولاً، وبتظهر مقدمة الواتساب لحالها.",waHint:"مقدمة دولتك {p} ثابتة. اكتب رقمك بدون المقدمة وبدون الصفر بالبداية، مثلاً: {ex}",waHint2:"اختار مقدمة رقمك من القائمة ({p})، واكتب رقمك بدون المقدمة وبدون الصفر بالبداية، مثلاً: {ex}",waHintO:"اكتب مقدمة دولتك (مثلاً +44) ورقمك بدون الصفر بالبداية.",errName:"اكتب اسمك الثلاثي كامل، كل جزء بخانته، بالحروف بس.",errCountry:"اختر دولتك من القائمة.",errWa:"رقم الواتساب مش صحيح. اكتب الرقم بدون المقدمة وبدون الصفر الأول.",gArab:"الدول العربية",gEurope:"أوروبا",gAsia:"آسيا",gAfrica:"أفريقيا",gAmer:"الأمريكيتان وأوقيانوسيا",gOther:"أخرى",otherC:"دولة أخرى",fEmail:"البريد الإلكتروني",fWa:"رقم الواتساب",fCountry:"الدولة",fStatus:"وضعك الدراسي الحالي",fYear:"السنة الدراسية",fQual:"آخر مؤهل علمي أو الجامعة",qualPh:"مثلاً: جامعة الأزهر – غزة، أو دبلوم تمريض، أو بكالوريوس صيدلة",qualHint:"إذا كنت طالب اكتب جامعتك. إذا خلصت أو مش مسجّل بجامعة، اكتب آخر شهادة أو مؤهل عندك.",
   fSpec:"التخصص",fSpecO:"اكتب تخصصك",fLevel:"مستواك في البحث العلمي",fInt:"اهتماماتك البحثية",send:"إرسال الطلب",fCode:"الرمز الشخصي",
   waT:"انضم لمجموعة الواتساب",waP:"التواصل اليومي والإعلانات وتوزيع المجموعات بيكون على الواتساب.",waNone:"رابط الواتساب لم يُضف بعد.",
   loginT:"تسجيل الدخول للأعضاء",loginP:"الكورسات والأبحاث والاختبارات لأعضاء المجتمع فقط. اختار صفتك، وادخل بإيميلك ورمزك الشخصي اللي وصلك بعد قبول طلبك.",loginB:"دخول",notMember:"مش عضو لسا؟",demoT:"حساب تجريبي للعرض:",badLogin:"البريد أو رقم العضوية غير صحيح، أو طلبك لسا قيد المراجعة.",netErr:"تعذّر الاتصال، جرّب كمان مرة.",logout:"خروج",hi:"أهلاً",
@@ -426,7 +444,7 @@ const I = {
   spT:"For medical and health-linked fields",spP:"Medical research brings medicine together with engineering, computing, nutrition, psychology and more. You're welcome whatever your field.",quick:"Quick links",
   stuP:"Directory of participating students. Search by name or interest, or filter by country, specialty, group and level.",search:"Search name or interest...",searchR:"Search title or group...",sample:"Sample data for demonstration",
   joinT:"Join the community",joinP:"Choose whether you're joining as a student or a research supervisor and fill in your details. After review, you receive your personal sign-in code.",
-  fName:"Full name",fEmail:"Email",fWa:"WhatsApp number",fCountry:"Country",fStatus:"Current study status",fYear:"Year of study",fQual:"Latest qualification or university",qualPh:"e.g. Al-Azhar University – Gaza, nursing diploma, BSc Pharmacy",qualHint:"Students: your university. Graduates or not enrolled: your latest degree or qualification.",
+  fName:"Full name (three parts)",n1:"First name",n2:"Father's / middle name",n3:"Family name",nameHint:"All three parts are required: first name, father's or middle name, family name.",pickC:"Select your country",countryO:"Type your country",preO:"+code",waPick:"Select your country first and its WhatsApp code appears automatically.",waHint:"Your country code {p} is fixed. Type your number without the code and without the leading zero, e.g. {ex}",waHint2:"Pick your number's code from the list ({p}), then type your number without the code and without the leading zero, e.g. {ex}",waHintO:"Type your country code (e.g. +44) and your number without the leading zero.",errName:"Enter your full name in three parts, each in its own box, letters only.",errCountry:"Select your country from the list.",errWa:"WhatsApp number is not valid. Type it without the country code and without the leading zero.",gArab:"Arab countries",gEurope:"Europe",gAsia:"Asia",gAfrica:"Africa",gAmer:"Americas & Oceania",gOther:"Other",otherC:"Other country",fEmail:"Email",fWa:"WhatsApp number",fCountry:"Country",fStatus:"Current study status",fYear:"Year of study",fQual:"Latest qualification or university",qualPh:"e.g. Al-Azhar University – Gaza, nursing diploma, BSc Pharmacy",qualHint:"Students: your university. Graduates or not enrolled: your latest degree or qualification.",
   fSpec:"Field",fSpecO:"Your field",fLevel:"Research experience",fInt:"Research interests",send:"Submit",fCode:"Personal code",
   waT:"Join the WhatsApp group",waP:"Daily updates, announcements and group matching happen on WhatsApp.",waNone:"WhatsApp link not added yet.",
   loginT:"Member sign-in",loginP:"Courses, research and quizzes are for community members only. Sign in with your email and the member code you received after approval.",loginB:"Sign in",notMember:"Not a member yet?",demoT:"Demo account:",badLogin:"Wrong email or member code, or your request is still under review.",netErr:"Couldn't connect, please try again.",logout:"Sign out",hi:"Hi",
@@ -549,7 +567,39 @@ function fillSelects(){
   opts($("j_status"),null,STATUSES.map(([k,v])=>[k,t(v)]));
   opts($("j_spec"),null,Object.keys(SPECS).map(k=>[k,t(SPECS[k])]));
   opts($("j_level"),null,Object.keys(LEVELS).map(k=>[k,t(LEVELS[k])]));
+  fillCountries();
   joinDeps();
+}
+function fillCountries(){
+  const el=$("j_country"),cur=el.value,ar=lang==="ar",nm=c=>ar?c[1]:c[0];
+  el.innerHTML=`<option value="">${esc(L("pickC"))}</option>`+CGROUPS.map(([g,k])=>{
+    let list=COUNTRIES.filter(c=>c[3]===g);
+    const top=g==="arab"?list.filter(c=>c[0]==="Palestine"):[];
+    list=top.concat(list.filter(c=>!top.includes(c)).sort((a,b)=>nm(a).localeCompare(nm(b),ar?"ar":"en")));
+    return `<optgroup label="${esc(L(k))}">${list.map(c=>`<option value="${esc(c[0])}">${esc(nm(c))}</option>`).join("")}</optgroup>`}).join("")+
+    `<optgroup label="${esc(L("gOther"))}"><option value="__other">${esc(L("otherC"))}</option></optgroup>`;
+  el.value=cur;
+}
+let curPre="";
+function phoneDeps(){
+  const c=$("j_country").value,row=COUNTRIES.find(x=>x[0]===c),box=$("j_pre_box"),hint=$("wahint");
+  $("cobox").hidden=c!=="__other";$("j_country_o").required=c==="__other";
+  const key=c+"|"+lang;if(key===curPre)return;curPre=key;
+  if(c==="__other"){box.innerHTML=`<input id="j_pre" class="pre" inputmode="tel" placeholder="${esc(L("preO"))}">`;hint.textContent=L("waHintO");return}
+  if(!row){box.innerHTML=`<span class="pre">+</span>`;hint.textContent=L("waPick");return}
+  const codes=row[2].split("|");
+  box.innerHTML=codes.length>1?`<select id="j_pre">${codes.map(x=>`<option value="+${x}">+${x}</option>`).join("")}</select>`:`<span class="pre" id="j_pre_s">+${codes[0]}</span>`;
+  const ex={"970":"599123456","972":"599123456","962":"791234567","20":"1001234567","966":"501234567"}[codes[0]]||"5xxxxxxxx";
+  hint.textContent=L(codes.length>1?"waHint2":"waHint").replace("{p}","+"+codes.join(" / +")).replace("{ex}",ex);
+}
+$("j_country").addEventListener("change",phoneDeps);
+function phoneValue(){
+  const c=$("j_country").value,row=COUNTRIES.find(x=>x[0]===c);
+  let pre=c==="__other"?($("j_pre")||{}).value||"":(row?(row[2].includes("|")?$("j_pre").value:"+"+row[2]):"");
+  pre="+"+String(pre).replace(/\D/g,"");
+  const num=$("j_wa").value.replace(/\D/g,"").replace(/^0+/,"");
+  if(pre.length<2||pre.length>5||num.length<6||num.length>12)return "";
+  return pre+num;
 }
 let jtype="student";
 $("jtype").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;jtype=b.dataset.t;$("jtype").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));joinDeps()});
@@ -561,6 +611,7 @@ function joinDeps(){
   $("yearbox").hidden=sp||$("j_status").value!=="student";
   $("otherbox").hidden=$("j_spec").value!=="other";
   const lv=LEVELS[$("j_level").value];$("lvlhint").textContent=lv?t(lv.path):"";
+  curPre="";phoneDeps();
 }
 ["j_status","j_spec","j_level"].forEach(id=>$(id).addEventListener("input",joinDeps));
 
@@ -625,7 +676,13 @@ $("jform").addEventListener("submit",async e=>{
   const v=id=>$(id).value.trim(),st=STATUSES.find(x=>x[0]===v("j_status"));
   const spec=v("j_spec")==="other"?v("j_spec_o"):t(SPECS[v("j_spec")]);
   const sp=jtype==="supervisor",dg=DEGREES.find(x=>x[0]===v("j_deg"));
-  const rec={type:jtype,name:v("j_name"),email:v("j_email"),whatsapp:v("j_wa"),country:v("j_country"),status:sp?"":(st?t(st[1]):""),year:!sp&&v("j_status")==="student"?v("j_year"):"",qualification:v("j_qual"),specialty:spec,level:sp?"":v("j_level"),interests:v("j_int"),
+  const np=["j_n1","j_n2","j_n3"].map(id=>v(id).replace(/\s+/g," "));
+  if(np.some(x=>x.length<2||!/^[\p{L}][\p{L}\p{M} '’.-]*$/u.test(x))){$("jerr").textContent=L("errName");$("j_n1").focus();return}
+  const country=v("j_country")==="__other"?v("j_country_o"):v("j_country");
+  if(!country){$("jerr").textContent=L("errCountry");$("j_country").focus();return}
+  const phone=phoneValue();
+  if(!phone){$("jerr").textContent=L("errWa");$("j_wa").focus();return}
+  const rec={type:jtype,name:np.join(" "),email:v("j_email"),whatsapp:phone,country:country,status:sp?"":(st?t(st[1]):""),year:!sp&&v("j_status")==="student"?v("j_year"):"",qualification:v("j_qual"),specialty:spec,level:sp?"":v("j_level"),interests:v("j_int"),
     degree:sp&&dg?t(dg[1]):"",institution:sp?v("j_inst"):"",profile:sp?v("j_prof"):"",experience:sp?v("j_exp"):""};
   const d=$("jdone"),wa="";
   $("jerr").textContent="";
@@ -643,7 +700,7 @@ $("jform").addEventListener("submit",async e=>{
     $("jrow").textContent=row;
     $("jcopy").addEventListener("click",async ev=>{try{await navigator.clipboard.writeText(row);ev.target.textContent=L("copied")}catch(err){}});
   }
-  $("jform").reset();$("jtype").querySelector("button").click();d.scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("jform").reset();curPre="";$("jtype").querySelector("button").click();d.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
 /* ---------- Founders panel ---------- */
