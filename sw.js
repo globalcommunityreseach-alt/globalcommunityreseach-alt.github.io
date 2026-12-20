@@ -1,7 +1,7 @@
 // Global Research Community — service worker
 // Keeps a copy of the site on the device so it opens fast and still opens on a weak connection.
 // Always tries the internet first, so updates appear right away. Never stores logins or member data.
-const CACHE = "grc-v3";
+const CACHE = "grc-v4";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
