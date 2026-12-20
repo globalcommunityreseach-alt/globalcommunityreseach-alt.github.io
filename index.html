@@ -42,6 +42,7 @@ header{position:sticky;top:0;z-index:5;background:var(--band);color:#fff}
 nav.main{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav.main a{flex:none;color:#d8ecef;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:15px}
 nav.main a.on,nav.main a:hover{background:rgba(255,255,255,.14);color:#fff}
+nav.main a.navlogin{border:1px solid var(--acc);color:#fff;font-weight:700}nav.main a.navlogin.on,nav.main a.navlogin:hover{background:var(--acc)}
 #lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;min-height:40px;padding:0 12px;font:inherit;cursor:pointer}
 @media(max-width:760px){.hb{flex-wrap:wrap;padding:8px 0 0}nav.main{order:3;flex-basis:100%;padding-bottom:6px}#lang{margin-inline-start:auto}}
 nav.main a.locked::after{content:"";display:inline-block;width:10px;height:10px;margin-inline-start:5px;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M6 10V7a6 6 0 0 1 12 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h8V7a4 4 0 0 0-8 0v3z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -51,7 +52,7 @@ nav.main a.locked::after{content:"";display:inline-block;width:10px;height:10px;
 <header><div class="wrap hb">
   <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 2c0 7 12 6 12 13S9 21 9 28M21 2c0 7-12 6-12 13s12 6 12 13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M11 7h8M10 15h10M11 23h8" stroke="#e36414" stroke-width="2" stroke-linecap="round"/></svg>Global Research Community</a>
   <nav class="main" id="nav">
-    <a href="#home" data-i="nHome">الرئيسية</a><a href="#courses" data-i="nCourses">الكورسات</a><a href="#research" data-i="nResearch">الأبحاث</a><a href="#quizzes" data-i="nQuizzes">الاختبارات</a><a href="#groups" data-i="nGroups">المجموعات</a><a href="#students" data-i="nStudents">الطلاب</a><a href="#join" data-i="nJoin">انضم</a><a href="#admin" id="navAdmin" hidden data-i="nAdmin">لوحة المؤسسين</a>
+    <a href="#home" data-i="nHome">الرئيسية</a><a href="#courses" data-i="nCourses">الكورسات</a><a href="#research" data-i="nResearch">الأبحاث</a><a href="#quizzes" data-i="nQuizzes">الاختبارات</a><a href="#groups" data-i="nGroups">المجموعات</a><a href="#students" data-i="nStudents">الطلاب</a><a href="#join" data-i="nJoin">انضم</a><a href="#login" id="navLogin" class="navlogin" data-i="nLogin">تسجيل الدخول</a><a href="#admin" id="navAdmin" hidden data-i="nAdmin">لوحة المؤسسين</a>
   </nav>
   <span id="userbox"></span>
   <button id="lang" type="button" aria-label="Language">EN</button>
@@ -91,7 +92,7 @@ nav.main a.locked::after{content:"";display:inline-block;width:10px;height:10px;
       <span class="kick" data-i="kick">بحث علمي طبي · لكل التخصصات الصحية</span>
       <h1 data-i="heroT">نتعلّم البحث العلمي معاً، من الصفر حتى النشر</h1>
       <p class="lead" data-i="heroP">مبادرة طلابية انطلقت من غزة تربط طلاب الطب والتخصصات الطبية حول العالم بمشرفين باحثين، في مجموعات تتدرّب خطوة بخطوة وتعمل على أبحاث حقيقية قابلة للنشر.</p>
-      <div class="btns"><a class="btn" href="#join" data-i="ctaJoin">انضم للمجتمع</a><a class="btn ghost" href="#courses" data-i="ctaCourses">الكورسات</a><a class="btn ghost wa" hidden target="_blank" rel="noopener" data-i="waBtn">مجموعة الواتساب</a></div>
+      <div class="btns"><a class="btn" href="#join" data-i="ctaJoin">انضم للمجتمع</a><a class="btn ghost" href="#courses" data-i="ctaCourses">الكورسات</a></div>
     </div>
     <svg class="globe" viewBox="0 0 400 320" role="img" aria-label="DNA, molecule and ECG illustration">
       <circle cx="200" cy="160" r="150" fill="#0a3742"/>
@@ -206,7 +207,6 @@ nav.main a.locked::after{content:"";display:inline-block;width:10px;height:10px;
     <div class="full"><button class="btn" type="submit" id="jsend" data-i="send">إرسال الطلب</button><p class="err" id="jerr"></p></div>
   </form>
   <div id="jdone" class="card" hidden style="max-width:820px;margin-top:18px"></div>
-  <div class="card" style="max-width:820px;margin-top:18px;border-color:#25d366"><h3 data-i="waT">انضم لمجموعة الواتساب</h3><p class="mute" data-i="waP">التواصل اليومي والإعلانات وتوزيع المجموعات بيكون على الواتساب.</p><a class="btn wa" hidden target="_blank" rel="noopener" style="background:#1f9e55;border-color:#1f9e55" data-i="waBtn">مجموعة الواتساب</a><p class="small mute" id="wanote" data-i="waNone">رابط الواتساب لم يُضف بعد.</p></div>
   <h3 style="margin-top:28px" data-i="teamT">فريق الإدارة</h3>
   <div class="grid team" id="team2" style="max-width:820px"></div>
 </div></section>
@@ -335,7 +335,7 @@ footer a{color:#fff}
    1) الإعدادات — CONFIG  (هون بتتحكم بالموقع)
    ===================================================================== */
 const CONFIG = {
-  whatsappUrl: "https://chat.whatsapp.com/DVzUCAOGkbb4WglUbW9J7F",   // رابط مجموعة الواتساب
+  whatsappUrl: "",   // فاضي عن قصد: رابط الواتساب بيوصل للمقبولين على الإيميل بس، مش ظاهر بالموقع
   apiUrl: "https://script.google.com/macros/s/AKfycbx9WOxmdGOdwDK5yjvtEQxr3IwQpYvnwq3hobZmH6SXL18PO3olEQ2A2leFWfPtFo1Bdg/exec",               // رابط Apps Script (Web app) — فاضي = وضع العرض التجريبي
   coursesOpen: true,        // false = إغلاق كل الكورسات (بالموقع الحقيقي بينعدّل من ورقة Settings)
   researchFormUrl: ""       // (اختياري) نموذج لإضافة فكرة بحثية
@@ -399,7 +399,7 @@ let ADMIN=null, STATS=null;
    3) المنطق — ما بتحتاج تعدّل بعد هالسطر
    ===================================================================== */
 const I = {
- ar:{fType:"بدك تنضم كـ",tStudent:"طالب",tSupervisor:"مشرف بحثي",typeSt:"بعد ما تبعت الطلب، بيوصلك على إيميلك رقم العضوية ومجموعتك خلال دقائق. اكتب إيميلك صح.",typeSp:"بعد مراجعة طلبك وقبوله بيوصلك كود مشرف، وبنعملك مجموعة بحثية خاصة فيك.",fDeg:"الدرجة العلمية",fInst:"مكان العمل أو المؤسسة",fProf:"رابط ملفك البحثي",fExp:"خبرتك البحثية",expPh:"عدد الأبحاث المنشورة، مجالاتك، خبرتك بالإشراف...",doneSp:"وصلنا طلبك كمشرف بحثي. مسؤولة المشرفين بتراجعه وبتتواصل معك.",gTitle:"ادخل كود مجموعتك",gP:"كود المجموعة بيوصلك من مسؤول الطلاب بعد ما يوزّعك. بتدخله مرة وحدة، وبعدها بتضل مربوط بمجموعتك.",gBtn:"ادخل المجموعة",gBad:"الكود غير صحيح. تأكد منه مع مسؤول الطلاب.",gHave:"أنت عضو بمجموعة:",onlyMine:"بتشوف مجموعتك وأعضاءها بس.",noGroup:"لسا ما انضميت لمجموعة.",demoNew:"طالب بدون مجموعة",demoGrp:"كود مجموعة تجريبي",grpCodes:"أكواد المجموعات",grpCodesP:"ابعت لكل طالب كود مجموعته بس. كل كود بيدخّل على مجموعته وما بيفتح غيرها. بتغيّره من ورقة Supervisors عمود group_code.",noGrpAccess:"هذه المجموعة خاصة بأعضائها.",rStudent:"طالب",rSupervisor:"مشرف",rFounder:"مؤسس",nAdmin:"لوحة المؤسسين",roleStudent:"طالب",roleSupervisor:"مشرف",roleFounder:"مؤسس",locked:"محاولات كثيرة. جرّب بعد ١٥ دقيقة.",expired:"انتهت الجلسة، سجّل دخولك من جديد.",sending:"جاري الإرسال...",sendErr:"ما وصل الطلب، جرّب كمان مرة.",doneLive:"تم تسجيلك! خلال دقائق بيوصلك إيميل فيه رقم العضوية ومجموعتك. إذا ما لقيته، افحص مجلد الرسائل غير المرغوب فيها (Spam).",onlyGroup:"بتشوف أبحاث مجموعتك بس. الأفكار البحثية للمجموعات الثانية خاصة فيها.",noAccess:"هذا البحث خاص بمجموعة ثانية.",demoAcc:"حسابات تجريبية للعرض:",teamT:"فريق الإدارة",teamP:"لأي استفسار تواصل مع المسؤول المناسب على الواتساب.",chat:"واتساب",nHome:"الرئيسية",nCourses:"الكورسات",nStudents:"الطلاب",nGroups:"المجموعات",nResearch:"الأبحاث",nQuizzes:"الاختبارات",nJoin:"انضم",
+ ar:{fType:"بدك تنضم كـ",tStudent:"طالب",tSupervisor:"مشرف بحثي",typeSt:"بعد ما تبعت الطلب، بيوصلك على إيميلك رقم العضوية ومجموعتك خلال دقائق. اكتب إيميلك صح.",typeSp:"بعد مراجعة طلبك وقبوله بيوصلك كود مشرف، وبنعملك مجموعة بحثية خاصة فيك.",fDeg:"الدرجة العلمية",fInst:"مكان العمل أو المؤسسة",fProf:"رابط ملفك البحثي",fExp:"خبرتك البحثية",expPh:"عدد الأبحاث المنشورة، مجالاتك، خبرتك بالإشراف...",doneSp:"وصلنا طلبك كمشرف بحثي. مسؤولة المشرفين بتراجعه وبتتواصل معك.",gTitle:"ادخل كود مجموعتك",gP:"كود المجموعة بيوصلك من مسؤول الطلاب بعد ما يوزّعك. بتدخله مرة وحدة، وبعدها بتضل مربوط بمجموعتك.",gBtn:"ادخل المجموعة",gBad:"الكود غير صحيح. تأكد منه مع مسؤول الطلاب.",gHave:"أنت عضو بمجموعة:",onlyMine:"بتشوف مجموعتك وأعضاءها بس.",noGroup:"لسا ما انضميت لمجموعة.",demoNew:"طالب بدون مجموعة",demoGrp:"كود مجموعة تجريبي",grpCodes:"أكواد المجموعات",grpCodesP:"ابعت لكل طالب كود مجموعته بس. كل كود بيدخّل على مجموعته وما بيفتح غيرها. بتغيّره من ورقة Supervisors عمود group_code.",noGrpAccess:"هذه المجموعة خاصة بأعضائها.",rStudent:"طالب",rSupervisor:"مشرف",rFounder:"مؤسس",nAdmin:"لوحة المؤسسين",roleStudent:"طالب",roleSupervisor:"مشرف",roleFounder:"مؤسس",locked:"محاولات كثيرة. جرّب بعد ١٥ دقيقة.",expired:"انتهت الجلسة، سجّل دخولك من جديد.",sending:"جاري الإرسال...",sendErr:"ما وصل الطلب، جرّب كمان مرة.",doneLive:"تم تسجيلك! خلال دقائق بيوصلك إيميل فيه رقم العضوية ومجموعتك ورابط مجموعة الواتساب. إذا ما لقيته، افحص مجلد الرسائل غير المرغوب فيها (Spam).",onlyGroup:"بتشوف أبحاث مجموعتك بس. الأفكار البحثية للمجموعات الثانية خاصة فيها.",noAccess:"هذا البحث خاص بمجموعة ثانية.",demoAcc:"حسابات تجريبية للعرض:",teamT:"فريق الإدارة",teamP:"لأي استفسار تواصل مع المسؤول المناسب على الواتساب.",chat:"واتساب",nHome:"الرئيسية",nCourses:"الكورسات",nStudents:"الطلاب",nGroups:"المجموعات",nResearch:"الأبحاث",nQuizzes:"الاختبارات",nJoin:"انضم",nLogin:"تسجيل الدخول",
   kick:"بحث علمي طبي · لكل التخصصات الصحية",heroT:"نتعلّم البحث العلمي معاً، من الصفر حتى النشر",heroP:"مبادرة طلابية انطلقت من غزة تربط طلاب الطب والتخصصات الصحية حول العالم بمشرفين باحثين، في مجموعات تتدرّب خطوة بخطوة وتعمل على أبحاث حقيقية قابلة للنشر.",
   ctaJoin:"انضم للمجتمع",ctaCourses:"الكورسات",waBtn:"مجموعة الواتساب",s1:"١. الانضمام",s1d:"تسجّل وتحدّد مستواك واهتماماتك",s2:"٢. توزيع المجموعات",s2d:"نربطك بمشرف ومجموعة تناسبك",s3:"٣. كورس حسب مستواك",s3d:"فيديوهات وسلايدات واختبار بعد كل كورس",s4:"٤. البحث والنشر",s4d:"مشروع حقيقي بأدوار واضحة حتى النشر",
   spT:"لكل التخصصات الطبية والمشتركة مع الطب",spP:"البحث الطبي بيجمع الطب مع الهندسة والبرمجة والتغذية وعلم النفس وغيرها. أهلاً فيك مهما كان تخصصك.",quick:"اختصارات",
@@ -417,7 +417,7 @@ const I = {
   done:"وصلنا طلبك!",doneP:"فريق التنسيق بيراجعه وبيبعتلك رقم العضوية على الواتساب أو الإيميل. هاي بياناتك جاهزة للنسخ لجدول Google Sheets:",copy:"نسخ",copied:"تم النسخ",formLink:"أكمل التسجيل عبر نموذج Google",
   qCourses:"الكورسات حسب مستواك",qStudents:"دليل الطلاب",qGroups:"المجموعات والمشرفون",qResearch:"الأبحاث الجارية",qQuizzes:"الاختبارات",qJoin:"التسجيل",stStudents:"طالب وطالبة",stCountries:"دولة",stGroups:"مجموعات بحثية",stResearch:"أبحاث وأفكار",
   allC:"كل الدول",allS:"كل التخصصات",allG:"كل المجموعات",allL:"كل المستويات",shown:"نتيجة",noRes:"لا توجد نتائج",foot:"مبادرة طلابية دولية للبحث العلمي، انطلقت من غزة.",membersOnly:"للأعضاء"},
- en:{fType:"Join as",tStudent:"Student",tSupervisor:"Research supervisor",typeSt:"After you submit, your member code and group arrive by email within minutes. Make sure your email is correct.",typeSp:"Once reviewed and accepted, you receive a supervisor code and your own research group.",fDeg:"Academic degree",fInst:"Workplace or institution",fProf:"Research profile link",fExp:"Research experience",expPh:"Publications, fields, supervision experience...",doneSp:"We received your supervisor application. The supervisors coordinator will review it and contact you.",gTitle:"Enter your group code",gP:"The student affairs lead sends you your group code. Enter it once and you stay linked to your group.",gBtn:"Join group",gBad:"Wrong code. Check it with the student affairs lead.",gHave:"Your group:",onlyMine:"You see your own group and its members only.",noGroup:"You haven’t joined a group yet.",demoNew:"Student without a group",demoGrp:"Demo group code",grpCodes:"Group codes",grpCodesP:"Send each student their own group code only. Each code opens its own group. Change it in the Supervisors tab, group_code column.",noGrpAccess:"This group is private to its members.",rStudent:"Student",rSupervisor:"Supervisor",rFounder:"Founder",nAdmin:"Founders panel",roleStudent:"Student",roleSupervisor:"Supervisor",roleFounder:"Founder",locked:"Too many attempts. Try again in 15 minutes.",expired:"Session expired, please sign in again.",sending:"Sending...",sendErr:"Request not sent, please try again.",doneLive:"You are registered! Within minutes you will get an email with your member code and group. If you cannot find it, check your Spam folder.",onlyGroup:"You see your own group’s research only. Other groups’ ideas are private to them.",noAccess:"This project belongs to another group.",demoAcc:"Demo accounts:",teamT:"Management team",teamP:"For any question, reach the right person on WhatsApp.",chat:"WhatsApp",nHome:"Home",nCourses:"Courses",nStudents:"Students",nGroups:"Groups",nResearch:"Research",nQuizzes:"Quizzes",nJoin:"Join",
+ en:{fType:"Join as",tStudent:"Student",tSupervisor:"Research supervisor",typeSt:"After you submit, your member code and group arrive by email within minutes. Make sure your email is correct.",typeSp:"Once reviewed and accepted, you receive a supervisor code and your own research group.",fDeg:"Academic degree",fInst:"Workplace or institution",fProf:"Research profile link",fExp:"Research experience",expPh:"Publications, fields, supervision experience...",doneSp:"We received your supervisor application. The supervisors coordinator will review it and contact you.",gTitle:"Enter your group code",gP:"The student affairs lead sends you your group code. Enter it once and you stay linked to your group.",gBtn:"Join group",gBad:"Wrong code. Check it with the student affairs lead.",gHave:"Your group:",onlyMine:"You see your own group and its members only.",noGroup:"You haven’t joined a group yet.",demoNew:"Student without a group",demoGrp:"Demo group code",grpCodes:"Group codes",grpCodesP:"Send each student their own group code only. Each code opens its own group. Change it in the Supervisors tab, group_code column.",noGrpAccess:"This group is private to its members.",rStudent:"Student",rSupervisor:"Supervisor",rFounder:"Founder",nAdmin:"Founders panel",roleStudent:"Student",roleSupervisor:"Supervisor",roleFounder:"Founder",locked:"Too many attempts. Try again in 15 minutes.",expired:"Session expired, please sign in again.",sending:"Sending...",sendErr:"Request not sent, please try again.",doneLive:"You are registered! Within minutes you will get an email with your member code, your group and the WhatsApp group link. If you cannot find it, check your Spam folder.",onlyGroup:"You see your own group’s research only. Other groups’ ideas are private to them.",noAccess:"This project belongs to another group.",demoAcc:"Demo accounts:",teamT:"Management team",teamP:"For any question, reach the right person on WhatsApp.",chat:"WhatsApp",nHome:"Home",nCourses:"Courses",nStudents:"Students",nGroups:"Groups",nResearch:"Research",nQuizzes:"Quizzes",nJoin:"Join",nLogin:"Sign in",
   kick:"Medical research · for every health specialty",heroT:"Learning research together, from zero to publication",heroP:"A student initiative born in Gaza that connects medical and health students worldwide with research supervisors, in groups that train step by step and work on real, publishable research.",
   ctaJoin:"Join the community",ctaCourses:"Courses",waBtn:"WhatsApp group",s1:"1. Join",s1d:"Register with your level and interests",s2:"2. Group matching",s2d:"We pair you with a supervisor and group",s3:"3. A course for your level",s3d:"Videos, slides and a quiz after each course",s4:"4. Research & publish",s4d:"A real project with clear roles to publication",
   spT:"For medical and health-linked fields",spP:"Medical research brings medicine together with engineering, computing, nutrition, psychology and more. You're welcome whatever your field.",quick:"Quick links",
@@ -458,8 +458,6 @@ function applyLang(){
   $("lang").textContent=lang==="ar"?"EN":"ع";
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L(e.dataset.i));
   document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=L(e.dataset.ph));
-  document.querySelectorAll("a.wa").forEach(a=>{a.hidden=!CONFIG.whatsappUrl;if(CONFIG.whatsappUrl)a.href=CONFIG.whatsappUrl});
-  $("wanote").hidden=!!CONFIG.whatsappUrl;
   if(CONFIG.researchFormUrl){$("addres").hidden=false;$("addres").href=CONFIG.researchFormUrl}
   $("demohint").hidden=!DEMO;
   document.querySelectorAll(".sample").forEach(e=>e.hidden=!DEMO);
@@ -478,6 +476,7 @@ function renderUser(){
   box.innerHTML=user?`<span class="small" style="color:#d8ecef">${esc(L("hi"))} ${esc(String(user.name).split(" ")[0])}${rn?` · ${esc(L(rn))}`:""}</span> <button type="button" id="logout" class="hbtn">${esc(L("logout"))}</button>`:"";
   document.querySelectorAll("#nav a").forEach(a=>{const k=a.getAttribute("href").slice(1);a.classList.toggle("locked",!user&&!PUBLIC.includes(k))});
   $("navAdmin").hidden=!(user&&user.role==="founder");
+  $("navLogin").hidden=!!user;
   if(user)$("logout").addEventListener("click",logout);
 }
 function logout(){
@@ -503,7 +502,7 @@ $("lform").addEventListener("submit",async e=>{
   }
   if(!u){$("lerr").textContent=L("badLogin");return}
   user=u;try{localStorage.setItem("grc-user",JSON.stringify(u))}catch(err){}
-  $("lform").reset();await loadData();fillSelects();renderUser();location.hash=pending||"courses";route();
+  $("lform").reset();await loadData();fillSelects();renderUser();const go=pending||(u.role==="founder"?"admin":"courses");pending="";location.hash=go;route();
 });
 async function loadData(){
   if(DEMO||!user||!user.token)return;
@@ -625,7 +624,7 @@ $("jform").addEventListener("submit",async e=>{
   const sp=jtype==="supervisor",dg=DEGREES.find(x=>x[0]===v("j_deg"));
   const rec={type:jtype,name:v("j_name"),email:v("j_email"),whatsapp:v("j_wa"),country:v("j_country"),status:sp?"":(st?t(st[1]):""),year:!sp&&v("j_status")==="student"?v("j_year"):"",qualification:v("j_qual"),specialty:spec,level:sp?"":v("j_level"),interests:v("j_int"),
     degree:sp&&dg?t(dg[1]):"",institution:sp?v("j_inst"):"",profile:sp?v("j_prof"):"",experience:sp?v("j_exp"):""};
-  const d=$("jdone"),wa=CONFIG.whatsappUrl?`<a class="btn sm" style="background:#1f9e55;border-color:#1f9e55" href="${esc(CONFIG.whatsappUrl)}" target="_blank" rel="noopener">${esc(L("waBtn"))}</a>`:"";
+  const d=$("jdone"),wa="";
   $("jerr").textContent="";
   if(!DEMO){
     $("jsend").disabled=true;$("jsend").textContent=L("sending");
@@ -763,10 +762,13 @@ function route(){
   let h=location.hash.slice(1)||"home",v=h,arg="";
   if(h.startsWith("c-")){v="course";arg=h.slice(2)}else if(h.startsWith("g-")){v="group";arg=h.slice(2)}else if(h.startsWith("r-")){v="res";arg=h.slice(2)}else if(h.startsWith("quiz-")){v="quiz";arg=h.slice(5)}
   if(!VIEWS.includes(v))v="home";
-  if(!user&&!PUBLIC.includes(v)){pending=h;v="login"}
+  /* صفحة تسجيل الدخول منفصلة: أي صفحة للأعضاء بتحوّل على #login، وبعد الدخول بترجع للصفحة المطلوبة */
+  if(!user&&!PUBLIC.includes(v)){pending=h;location.replace("#login");return}
+  if(user&&v==="login"){location.replace("#"+(user.role==="founder"?"admin":"courses"));return}
+  if(v==="home"||v==="join")pending="";
   if(v==="admin"&&(!user||user.role!=="founder"))v="home";
   VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
-  const navKey={course:"courses",group:"groups",res:"research",quiz:"quizzes",login:pending.replace(/^(c|g|r|quiz)-.*/,m=>({c:"courses",g:"groups",r:"research",quiz:"quizzes"})[m.split("-")[0]])}[v]||v;
+  const navKey={course:"courses",group:"groups",res:"research",quiz:"quizzes"}[v]||v;
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+navKey));
   ({admin:renderAdmin,home:renderHome,courses:renderCourses,course:()=>renderCourse(arg),students:renderStudents,groups:renderGroups,group:()=>renderGroup(arg),research:renderResearch,res:()=>renderRes(arg),quizzes:renderQuizzes,quiz:()=>renderQuiz(arg)}[v]||(()=>{}))();
 }
